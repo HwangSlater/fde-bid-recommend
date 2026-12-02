@@ -91,6 +91,7 @@ python -m pytest tests -q
 2. 공고문 · 제안요청서를 읽어 칸을 채운다(원문 위치 표시)
 3. 판정 프로그램을 돌려 추천 테이블을 만들고 드라이브에 올린다
 4. 담당자가 시트에서 「선별」을 고르고 「골랐어」라고 하면, 고른 공고를 다음 단계로 넘긴다
+5. 넘긴 공고는 선별 스킬([bid-select](plugin/skills/bid-select/SKILL.md))이 이어 받습니다. 공고마다 구글챗 채팅방과 드라이브 폴더를 만들고, 「대표 확인 필요」 공고만 대표에게 답장 번호(1 Go / 2 No-go)로 묻고, 결정을 수집 시트에 적습니다. [채팅방 도구(chat-space)](https://github.com/HwangSlater/fde-chat-space)가 Claude Desktop에 설치돼 있어야 합니다.
 
 준비할 것:
 - 구글 드라이브 연결(팀 요금제는 워크스페이스 관리자가 추가)

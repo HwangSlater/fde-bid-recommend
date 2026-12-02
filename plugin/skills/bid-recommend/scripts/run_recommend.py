@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from bid_recommend import pipeline, report_html, report_xlsx  # noqa: E402
+from bid_recommend import pipeline, report_html, report_xlsx, rows  # noqa: E402
 from bid_recommend.common import load_settings, parse_date, read_json  # noqa: E402
 
 def load_json(path: Path, default=None):
@@ -94,7 +94,11 @@ def main(argv=None) -> int:
         "공고별": [
             {"공고번호": e.notice["notice_id"], "차수": e.notice.get("order", ""), "구분": kind, "적합도 점수": e.total, "등급": e.grade,
              "대표 확인 필요": e.needs_ceo, "이유": e.review_reasons, "Hard Gate": e.gate_summary(),
-             "정량 점수 예상": e.quant.summary(), "가격 배점": e.notice.get("price_weight", "미확인")}
+             "정량 점수 예상": e.quant.summary(), "가격 배점": e.notice.get("price_weight", "미확인"),
+             "공고명": e.notice.get("title", ""), "수요기관": e.notice.get("agency", ""),
+             "입찰마감": e.notice.get("deadline_at", "미확인"),
+             "예산 구간": rows.budget_band(e.notice.get("budget_krw"), settings["budget_band_edges_krw"]),
+             "과거 이력": e.history, "공고상세URL": e.notice.get("url", "")}
             for kind, group in (("추천", recommended), ("보류", held), ("제외", excluded)) for e in group
         ],
         "파일": [str(xlsx), str(html)],

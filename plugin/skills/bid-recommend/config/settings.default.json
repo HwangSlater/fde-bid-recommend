@@ -14,6 +14,7 @@
   },
   "candidate_min_score": 60,
   "recommend_count": 3,
+  "budget_band_edges_krw": [50000000, 100000000, 300000000, 700000000],
   "size_bands_krw": {
     "best_min": 100000000,
     "best_max": 300000000,

@@ -181,6 +181,10 @@ def check_settings(settings: dict) -> dict:
         value = settings.get(key)
         items = value.items() if isinstance(value, dict) else [("", value)]
         bad += [f"{key}{'.' + k if k else ''}={v!r}" for k, v in items if isinstance(v, bool) or not isinstance(v, (int, float))]
+    edges = settings.get("budget_band_edges_krw")
+    if not (isinstance(edges, list) and edges and all(isinstance(e, int) and not isinstance(e, bool) and e > 0 for e in edges)
+            and edges == sorted(set(edges))):
+        bad.append(f"budget_band_edges_krw={edges!r}(커지는 순서의 원 단위 숫자 목록)")
     if bad:
         raise SystemExit("설정 값은 숫자여야 합니다: " + ", ".join(bad))
     return settings

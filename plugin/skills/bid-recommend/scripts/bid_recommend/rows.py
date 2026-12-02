@@ -16,6 +16,18 @@ EXCLUDED_COLUMNS = ["공고번호", "공고명", "수요기관", "입찰마감",
 DETAIL_COLUMNS = ["공고번호", "항목", "판정", "근거", "대조한 자료"]
 
 
+def _eok(won: int) -> str:
+    return f"{won // 100_000_000}억" if won % 100_000_000 == 0 else f"{won // 10_000_000}천만"
+
+
+def budget_band(won, edges: list[int]) -> str:
+    """예산을 구간 이름으로(통합본 4.5). 채팅방에는 금액 대신 이것만 쓴다."""
+    if not isinstance(won, (int, float)) or won <= 0:
+        return "미확인"
+    names = [f"{_eok(edges[0])} 미만"] + [f"{_eok(a)}~{_eok(b)}" for a, b in zip(edges, edges[1:])] + [f"{_eok(edges[-1])} 이상"]
+    return names[sum(won >= e for e in edges)]
+
+
 def _dday(ev) -> str:
     if ev.days_left is None:
         return "미확인"

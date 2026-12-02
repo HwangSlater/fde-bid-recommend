@@ -57,3 +57,26 @@ def test_첨부_링크는_http만():
     assert "제안요청서" in html and "HWPX" in html and "드라이브 폴더 열기" in html
     assert "javascript" not in html
     assert "첨부 없음" in report_html._attach({"attachments": "미확인", "attachments_folder_url": "file:///C:/x"})
+
+
+def test_budget_band_names():
+    from bid_recommend.rows import budget_band
+    edges = [50_000_000, 100_000_000, 300_000_000, 700_000_000]
+    assert budget_band(47_200_000, edges) == "5천만 미만"
+    assert budget_band(50_000_000, edges) == "5천만~1억"
+    assert budget_band(250_000_000, edges) == "1억~3억"
+    assert budget_band(300_000_000, edges) == "3억~7억"
+    assert budget_band(800_000_000, edges) == "7억 이상"
+    assert budget_band("미확인", edges) == budget_band(None, edges) == "미확인"
+
+
+def test_bad_budget_band_setting_stops(tmp_path):
+    import json
+
+    import pytest
+
+    from bid_recommend.common import load_settings
+    bad = tmp_path / "s.json"
+    bad.write_text(json.dumps({"budget_band_edges_krw": [300_000_000, 100_000_000]}), encoding="utf-8")
+    with pytest.raises(SystemExit):
+        load_settings(bad)

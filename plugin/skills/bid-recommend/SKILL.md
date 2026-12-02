@@ -54,7 +54,7 @@ Work in a dated run folder (e.g. `runs/2026-12-01/`). Keep every input and outpu
    - for each 추천 notice: 적합도 점수·등급, 「대표 확인 필요」 and its reason, the CHECK items they must confirm,
    - excluded notices with their FAIL reason (never hide them).
    Quote the script's reasons; add no score or probability of your own.
-9. **Hand-off.** 서하늘 picks in the uploaded sheet: 「서하늘 선별」 = 「선별」, then says 「골랐어」 (or similar) in the chat. Read that sheet again through the Drive connector and take the rows marked 「선별」; confirm the list back in one table before going on. If nothing is marked, say so and wait. The html can also copy a short sentence with the picked notice numbers; if the user pastes it, use those numbers the same way. Pass the notice numbers to the Google Chat space step (S2). Only notices marked 「대표 확인」 get the 대표 Go/No-go card; for the rest 서하늘 decides and the space is informed.
+9. **Hand-off.** 서하늘 picks in the uploaded sheet: 「서하늘 선별」 = 「선별」, then says 「골랐어」 (or similar) in the chat. Read that sheet again through the Drive connector and take the rows marked 「선별」; confirm the list back in one table before going on. If nothing is marked, say so and wait. The html can also copy a short sentence with the picked notice numbers; if the user pastes it, use those numbers the same way. Then follow the `bid-select` skill (S2): it opens a Google Chat space per picked notice and asks the CEO only where 「대표 확인 필요」; for the rest 서하늘 decides and the space is informed. Give it this run's `추천결과_<date>.json`.
 
 ## Rules
 
