@@ -42,7 +42,7 @@ Work in a dated run folder (e.g. `runs/2026-12-01/`). Keep every input and outpu
    - `price_weight`: the 가격 points in the same 평가표 (e.g. 10). Not scored; it is shown to the CEO with the 정량 warning so they can decide whether to bid lower. Unknown → `"미확인"`.
    - Certification, credit grade or revenue that only earns points is not an entry condition (`eligibility: false`).
    - Delete `fill` when done and save all notices as `notices.json`.
-5. **Company data.** From Drive 「자료정리문서」: 회사 현황 → `company.json`, 자료 리스트 → `docs.json`, 실적 Master → `perfs.json`; 성과 문서 → `history.json` (optional). Use only the values written in 회사 현황 for T1 material; never open T1 files. If 자료정리문서 does not exist yet, tell the user that most company checks will be CHECK, then continue with empty company values.
+5. **Company data.** From Drive 「자료정리문서」: 회사 현황 → `company.json`, 자료 목록 → `docs.json`, 실적 Master → `perfs.json`; 성과 문서 → `history.json` (optional). Use only the values written in 회사 현황 for T1 material; never open T1 files. If 자료정리문서 does not exist yet, tell the user that most company checks will be CHECK, then continue with empty company values.
 6. **Settings.** Export the Drive 「설정」 sheet to `settings.json` if it exists; otherwise defaults in `config/settings.default.json` apply. Do not edit settings yourself.
 7. **Run.**
    ```

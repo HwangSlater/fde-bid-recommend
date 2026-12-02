@@ -23,7 +23,7 @@ def _ok_list(value, item_type) -> bool:
 
 
 def records(rows) -> list[dict]:
-    """회사 자료 목록(자료 리스트 · 실적 · 성과 이력)에서 한 줄 모양(dict)이 아닌 것은 뺀다."""
+    """회사 자료 목록(자료 목록 · 실적 · 성과 이력)에서 한 줄 모양(dict)이 아닌 것은 뺀다."""
     return [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
 
 
