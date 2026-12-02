@@ -1,0 +1,196 @@
+{
+  "_설명": "공고 추천 기준값. 운영에서는 드라이브 「설정」 시트가 이 파일보다 우선한다. 사업운영팀이 분기 회고로 고친다(기준 A-4). 근거는 docs/설계/Skill-A-공고-우선순위.md 7장.",
+  "weights": {
+    "S-1": 30,
+    "S-2": 20,
+    "S-3": 15,
+    "S-6": 15,
+    "S-4": 10,
+    "S-5": 10
+  },
+  "grade_bands": {
+    "high_min": 75,
+    "normal_min": 60
+  },
+  "candidate_min_score": 60,
+  "recommend_count": 3,
+  "size_bands_krw": {
+    "best_min": 100000000,
+    "best_max": 300000000,
+    "low_from": 700000000
+  },
+  "hard_gate": {
+    "min_days_left": 7,
+    "outlier_amount_krw": 1000000,
+    "dup_amount_gap": 0.1,
+    "reissue_days": 7
+  },
+  "quant_loss_alert": 5,
+  "ceo_review_scope": "flagged",
+  "ceo_review_rules": {
+    "s1_low": true,
+    "h08_check": true,
+    "quant_loss": true,
+    "s3_low": true
+  },
+  "agency_brand": {
+    "high": [
+      "중앙부처",
+      "공공기관",
+      "대기업"
+    ],
+    "medium": [
+      "지자체",
+      "진흥원",
+      "대학",
+      "연구기관"
+    ]
+  },
+  "reusable_project_types": [
+    "교육 용역"
+  ],
+  "cert_issuer_client_types": [
+    "공공",
+    "대학",
+    "중앙부처",
+    "공공기관",
+    "지자체",
+    "진흥원",
+    "연구기관"
+  ],
+  "company_business_lines": [
+    "역량진단",
+    "AI 교육",
+    "AX 컨설팅"
+  ],
+  "roi": {
+    "bid_ratio_default": null,
+    "instructor_rate_per_hour": null,
+    "ops_allocation": null,
+    "monthly_labor_cost": null,
+    "expense_rate": null,
+    "proposal_hours_std": 28,
+    "hourly_labor_cost": null,
+    "min_roi": null
+  },
+  "sheet": {
+    "_설명": "공고 수집 시트(김홍비 수집기) 열 → 공고 필드. 필드마다 후보 열 이름을 앞에서부터 보고 값이 있는 첫 열을 쓴다. 수집기가 열 이름을 바꾸면 후보에 새 이름을 더한다(코드는 그대로). 기준 A-0 필드와 이름 · 갈래가 다른 곳은 docs/설계/Skill-A-공고-우선순위.md 3장.",
+    "columns": {
+      "notice_id": [
+        "공고번호"
+      ],
+      "order": [
+        "차수"
+      ],
+      "status": [
+        "공고상태",
+        "수집상태"
+      ],
+      "notice_type": [
+        "공고종류"
+      ],
+      "title": [
+        "공고명"
+      ],
+      "agency": [
+        "수요기관",
+        "공고기관"
+      ],
+      "category": [
+        "분류"
+      ],
+      "sub_category": [
+        "세부분류"
+      ],
+      "contract_method": [
+        "계약방법"
+      ],
+      "award_method": [
+        "낙찰방법"
+      ],
+      "register_deadline": [
+        "참가자격등록마감"
+      ],
+      "deadline": [
+        "입찰마감"
+      ],
+      "budget": [
+        "배정예산",
+        "추정가격",
+        "기초금액"
+      ],
+      "consortium_sheet": [
+        "공동수급"
+      ],
+      "biz_limit": [
+        "업종제한"
+      ],
+      "url": [
+        "공고상세URL"
+      ],
+      "rfp_name": [
+        "RFP파일명"
+      ],
+      "rfp_url": [
+        "RFP URL"
+      ],
+      "collected_at": [
+        "최초수집"
+      ]
+    },
+    "required": [
+      "notice_id",
+      "order",
+      "title",
+      "deadline"
+    ],
+    "known_columns": [
+      "게시일시",
+      "개찰일시",
+      "이전공고번호",
+      "변경사유",
+      "매칭",
+      "최종갱신",
+      "1차 검토(서하늘)",
+      "메모",
+      "대표 Go/No-go",
+      "판단일"
+    ],
+    "attachment_columns": {
+      "notice_id": [
+        "공고번호"
+      ],
+      "order": [
+        "차수"
+      ],
+      "doc_kind": [
+        "문서구분"
+      ],
+      "file": [
+        "파일명"
+      ],
+      "url": [
+        "URL"
+      ],
+      "rfp": [
+        "RFP"
+      ]
+    },
+    "attachment_required": [
+      "notice_id",
+      "order",
+      "url"
+    ],
+    "attachment_doc_kinds": [
+      "공고서"
+    ],
+    "closed_status": [
+      "마감"
+    ],
+    "budget_vat_by_column": {
+      "배정예산": "Y",
+      "기초금액": "Y",
+      "추정가격": "N"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+[
+ {
+  "asset_id": "CERT-001",
+  "asset_name": "ISO 9001 인증서",
+  "sub_type": "인증서",
+  "valid_until": "2026-03-31",
+  "supply_route": "보유"
+ },
+ {
+  "asset_id": "CERT-005",
+  "asset_name": "신용평가등급 확인서",
+  "sub_type": "확인서",
+  "supply_route": "외부 발급",
+  "lead_time_days": null
+ },
+ {
+  "asset_id": "PERF-001",
+  "asset_name": "가상기관 Q 실적증명서",
+  "sub_type": "실적증명서",
+  "supply_route": "보유",
+  "ref_date": null
+ },
+ {
+  "asset_id": "CO-002",
+  "asset_name": "사업자등록증",
+  "sub_type": "등록증",
+  "supply_route": "보유"
+ }
+]

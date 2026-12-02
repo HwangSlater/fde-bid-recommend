@@ -1,0 +1,30 @@
+{
+ "sanction": {
+  "value": "미확인",
+  "status": "미확인"
+ },
+ "direct_production": {
+  "value": "미확인",
+  "status": "미확인"
+ },
+ "sw_biz": {
+  "value": "미확인",
+  "status": "미확인"
+ },
+ "biz_codes": {
+  "value": "미확인",
+  "status": "미확인"
+ },
+ "credit_grade": {
+  "value": "BB0",
+  "status": "미확인"
+ },
+ "hq_region": {
+  "value": "서울특별시",
+  "status": "확인"
+ },
+ "org_type": {
+  "value": "기업",
+  "status": "확인"
+ }
+}

@@ -1,0 +1,406 @@
+[
+ {
+  "notice_id": "EX-001",
+  "title": "가상대학 AI 리빙랩 운영 용역",
+  "agency": "가상대학교",
+  "notice_type": "신규",
+  "budget_krw": 47000000,
+  "budget_vat_included": "Y",
+  "base_date": "2026-10-12",
+  "deadline_at": "2026-11-02 10:00",
+  "consortium": "불허",
+  "eligibility_text": "소프트웨어사업자 신고 업체가 아닌 일반 용역 참가 자격",
+  "required_biz_codes": [],
+  "required_cert": [],
+  "credit_req": {
+   "min_grade": "B",
+   "eligibility": false
+  },
+  "region_limit": "없음",
+  "required_docs": [
+   {
+    "name": "사업자등록증",
+    "sub_type": "등록증"
+   },
+   {
+    "name": "신용평가등급 확인서",
+    "sub_type": "확인서"
+   },
+   {
+    "name": "실적증명서",
+    "sub_type": "실적증명서",
+    "issue_within_months": 6
+   }
+  ],
+  "track_record_req": null,
+  "project_type": "교육 용역",
+  "client_type": "대학",
+  "agency_class": "대학",
+  "business_line": "AI 교육",
+  "differentiation": {
+   "pre_post_diagnosis": {
+    "value": true,
+    "quote": "제안요청서 3쪽 「사전·사후 진단」"
+   }
+  },
+  "total_hours": 30,
+  "months": 2,
+  "instructors": null,
+  "scope_summary": "재학생 40명, 30시간, 리빙랩 운영",
+  "applicant_types": [],
+  "quant_eval": [],
+  "url": "https://example.invalid/notice"
+ },
+ {
+  "notice_id": "EX-002",
+  "title": "가상구청 공무원 AI 역량진단 교육",
+  "agency": "가상구청",
+  "notice_type": "신규",
+  "budget_krw": 150000000,
+  "budget_vat_included": "Y",
+  "base_date": "2026-10-12",
+  "deadline_at": "2026-11-02 10:00",
+  "consortium": "불허",
+  "eligibility_text": "소프트웨어사업자 신고 업체가 아닌 일반 용역 참가 자격",
+  "required_biz_codes": [],
+  "required_cert": [],
+  "credit_req": {
+   "min_grade": "B",
+   "eligibility": false
+  },
+  "region_limit": "없음",
+  "required_docs": [
+   {
+    "name": "사업자등록증",
+    "sub_type": "등록증"
+   },
+   {
+    "name": "신용평가등급 확인서",
+    "sub_type": "확인서"
+   },
+   {
+    "name": "실적증명서",
+    "sub_type": "실적증명서",
+    "issue_within_months": 6
+   }
+  ],
+  "track_record_req": null,
+  "project_type": "교육 용역",
+  "client_type": "지자체",
+  "agency_class": "지자체",
+  "business_line": "AI 교육",
+  "differentiation": {
+   "pre_post_diagnosis": {
+    "value": true,
+    "quote": "제안요청서 3쪽 「사전·사후 진단」"
+   }
+  },
+  "total_hours": 30,
+  "months": 2,
+  "instructors": null,
+  "scope_summary": "재학생 40명, 30시간, 리빙랩 운영",
+  "applicant_types": [],
+  "quant_eval": [],
+  "url": "https://example.invalid/notice"
+ },
+ {
+  "notice_id": "EX-003",
+  "title": "[함정] 조류 인플루엔자(AI) 방역 물품 구매",
+  "agency": "가상대학교",
+  "notice_type": "신규",
+  "budget_krw": 47000000,
+  "budget_vat_included": "Y",
+  "base_date": "2026-10-12",
+  "deadline_at": "2026-11-02 10:00",
+  "consortium": "불허",
+  "eligibility_text": "소프트웨어사업자 신고 업체가 아닌 일반 용역 참가 자격",
+  "required_biz_codes": [],
+  "required_cert": [],
+  "credit_req": {
+   "min_grade": "B",
+   "eligibility": false
+  },
+  "region_limit": "없음",
+  "required_docs": [
+   {
+    "name": "사업자등록증",
+    "sub_type": "등록증"
+   },
+   {
+    "name": "신용평가등급 확인서",
+    "sub_type": "확인서"
+   },
+   {
+    "name": "실적증명서",
+    "sub_type": "실적증명서",
+    "issue_within_months": 6
+   }
+  ],
+  "track_record_req": null,
+  "project_type": "물품 구매",
+  "client_type": "대학",
+  "agency_class": "대학",
+  "business_line": null,
+  "differentiation": {},
+  "total_hours": 30,
+  "months": 2,
+  "instructors": null,
+  "scope_summary": "방역 물품 납품",
+  "applicant_types": [],
+  "quant_eval": [],
+  "url": "https://example.invalid/notice",
+  "scope_tags": []
+ },
+ {
+  "notice_id": "EX-004",
+  "title": "[함정] 대학만 신청할 수 있는 AI 교육과정 개발",
+  "agency": "가상대학교",
+  "notice_type": "신규",
+  "budget_krw": 47000000,
+  "budget_vat_included": "Y",
+  "base_date": "2026-10-12",
+  "deadline_at": "2026-11-02 10:00",
+  "consortium": "불허",
+  "eligibility_text": "소프트웨어사업자 신고 업체가 아닌 일반 용역 참가 자격",
+  "required_biz_codes": [],
+  "required_cert": [],
+  "credit_req": {
+   "min_grade": "B",
+   "eligibility": false
+  },
+  "region_limit": "없음",
+  "required_docs": [
+   {
+    "name": "사업자등록증",
+    "sub_type": "등록증"
+   },
+   {
+    "name": "신용평가등급 확인서",
+    "sub_type": "확인서"
+   },
+   {
+    "name": "실적증명서",
+    "sub_type": "실적증명서",
+    "issue_within_months": 6
+   }
+  ],
+  "track_record_req": null,
+  "project_type": "교육 용역",
+  "client_type": "대학",
+  "agency_class": "대학",
+  "business_line": "AI 교육",
+  "differentiation": {
+   "pre_post_diagnosis": {
+    "value": true,
+    "quote": "제안요청서 3쪽 「사전·사후 진단」"
+   }
+  },
+  "total_hours": 30,
+  "months": 2,
+  "instructors": null,
+  "scope_summary": "재학생 40명, 30시간, 리빙랩 운영",
+  "applicant_types": [
+   "대학"
+  ],
+  "quant_eval": [],
+  "url": "https://example.invalid/notice"
+ },
+ {
+  "notice_id": "EX-005",
+  "title": "[함정] Google 파트너 자격이 필요한 AI 교육",
+  "agency": "가상대학교",
+  "notice_type": "신규",
+  "budget_krw": 47000000,
+  "budget_vat_included": "Y",
+  "base_date": "2026-10-12",
+  "deadline_at": "2026-11-02 10:00",
+  "consortium": "불허",
+  "eligibility_text": "소프트웨어사업자 신고 업체가 아닌 일반 용역 참가 자격",
+  "required_biz_codes": [],
+  "required_cert": [
+   {
+    "name": "Google 파트너",
+    "kind": "license",
+    "eligibility": true
+   }
+  ],
+  "credit_req": {
+   "min_grade": "B",
+   "eligibility": false
+  },
+  "region_limit": "없음",
+  "required_docs": [
+   {
+    "name": "사업자등록증",
+    "sub_type": "등록증"
+   },
+   {
+    "name": "신용평가등급 확인서",
+    "sub_type": "확인서"
+   },
+   {
+    "name": "실적증명서",
+    "sub_type": "실적증명서",
+    "issue_within_months": 6
+   }
+  ],
+  "track_record_req": null,
+  "project_type": "교육 용역",
+  "client_type": "대학",
+  "agency_class": "대학",
+  "business_line": "AI 교육",
+  "differentiation": {
+   "pre_post_diagnosis": {
+    "value": true,
+    "quote": "제안요청서 3쪽 「사전·사후 진단」"
+   }
+  },
+  "total_hours": 30,
+  "months": 2,
+  "instructors": null,
+  "scope_summary": "재학생 40명, 30시간, 리빙랩 운영",
+  "applicant_types": [],
+  "quant_eval": [],
+  "url": "https://example.invalid/notice"
+ },
+ {
+  "notice_id": "EX-006",
+  "title": "[경계] 약 8억원 규모 전사 AI 전환 교육",
+  "agency": "가상대학교",
+  "notice_type": "신규",
+  "budget_krw": "약 8억원(부가세 포함)",
+  "budget_vat_included": "Y",
+  "base_date": "2026-10-12",
+  "deadline_at": "2026-11-02 10:00",
+  "consortium": "불허",
+  "eligibility_text": "소프트웨어사업자 신고 업체가 아닌 일반 용역 참가 자격",
+  "required_biz_codes": [],
+  "required_cert": [],
+  "credit_req": {
+   "min_grade": "B",
+   "eligibility": false
+  },
+  "region_limit": "없음",
+  "required_docs": [
+   {
+    "name": "사업자등록증",
+    "sub_type": "등록증"
+   },
+   {
+    "name": "신용평가등급 확인서",
+    "sub_type": "확인서"
+   },
+   {
+    "name": "실적증명서",
+    "sub_type": "실적증명서",
+    "issue_within_months": 6
+   }
+  ],
+  "track_record_req": null,
+  "project_type": "교육 용역",
+  "client_type": "대학",
+  "agency_class": "중앙부처",
+  "business_line": "AI 교육",
+  "differentiation": {
+   "pre_post_diagnosis": {
+    "value": true,
+    "quote": "제안요청서 3쪽 「사전·사후 진단」"
+   }
+  },
+  "total_hours": 30,
+  "months": 2,
+  "instructors": null,
+  "scope_summary": "재학생 40명, 30시간, 리빙랩 운영",
+  "applicant_types": [],
+  "quant_eval": [],
+  "url": "https://example.invalid/notice"
+ },
+ {
+  "notice_id": "EX-007",
+  "title": "[경계] 중소기업 · 소상공인만 참가하는 교육 용역",
+  "agency": "가상대학교",
+  "notice_type": "신규",
+  "budget_krw": 47000000,
+  "budget_vat_included": "Y",
+  "base_date": "2026-10-12",
+  "deadline_at": "2026-11-02 10:00",
+  "consortium": "불허",
+  "eligibility_text": "소프트웨어사업자 신고 업체가 아닌 일반 용역 참가 자격",
+  "required_biz_codes": [],
+  "required_cert": [
+   {
+    "name": "중소기업·소상공인 확인서",
+    "kind": "sme",
+    "eligibility": true
+   }
+  ],
+  "credit_req": {
+   "min_grade": "B",
+   "eligibility": false
+  },
+  "region_limit": "없음",
+  "required_docs": [
+   {
+    "name": "사업자등록증",
+    "sub_type": "등록증"
+   },
+   {
+    "name": "신용평가등급 확인서",
+    "sub_type": "확인서"
+   },
+   {
+    "name": "실적증명서",
+    "sub_type": "실적증명서",
+    "issue_within_months": 6
+   }
+  ],
+  "track_record_req": null,
+  "project_type": "교육 용역",
+  "client_type": "대학",
+  "agency_class": "대학",
+  "business_line": "AI 교육",
+  "differentiation": {
+   "pre_post_diagnosis": {
+    "value": true,
+    "quote": "제안요청서 3쪽 「사전·사후 진단」"
+   }
+  },
+  "total_hours": 30,
+  "months": 2,
+  "instructors": null,
+  "scope_summary": "재학생 40명, 30시간, 리빙랩 운영",
+  "applicant_types": [],
+  "quant_eval": [],
+  "url": "https://example.invalid/notice"
+ },
+ {
+  "notice_id": "EX-008",
+  "title": "[가장자리] 첨부를 읽지 못한 공고",
+  "agency": "가상대학교",
+  "notice_type": "신규",
+  "budget_krw": "미확인",
+  "budget_vat_included": "미확인",
+  "base_date": "2026-10-12",
+  "deadline_at": "2026-11-02 10:00",
+  "consortium": "불허",
+  "eligibility_text": "미확인",
+  "required_biz_codes": "미확인",
+  "required_cert": "미확인",
+  "credit_req": "미확인",
+  "region_limit": "미확인",
+  "required_docs": "미확인",
+  "track_record_req": "미확인",
+  "project_type": "교육 용역",
+  "client_type": "대학",
+  "agency_class": "대학",
+  "business_line": "AI 교육",
+  "differentiation": {},
+  "total_hours": null,
+  "months": null,
+  "instructors": null,
+  "scope_summary": "미확인",
+  "applicant_types": "미확인",
+  "quant_eval": "미확인",
+  "url": "https://example.invalid/notice"
+ }
+]
