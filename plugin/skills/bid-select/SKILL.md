@@ -63,7 +63,11 @@ Results:
 - No valid answer yet → say 「아직 답이 없습니다」 and stop.
 
 Record (Drive · Sheets connector, after showing 서하늘 what you will write):
-- In the collector sheet `나라장터 공고 수집`, tab 「공고목록」, row of the 공고번호: 「대표 Go/No-go」 = Go or No-go, 「판단일」 = the date of the CEO's reply (or button). Not flagged notices: Go and today. If those columns do not exist, ask 서하늘 which columns to use; do not add columns.
+- In the collector sheet `나라장터 공고 수집`, tab 「공고목록」, row of the 공고번호:
+  - Flagged notices (the CEO answered): 「대표 Go/No-go」 = Go or No-go, 「판단일」 = the date of the CEO's reply (or button).
+  - Not flagged notices (서하늘 decided): leave 「대표 Go/No-go」 empty — the CEO did not decide, and the column must not say so. Write 「1차 검토(서하늘)」 = Go, 「판단일」 = today, and add 「대표 확인 불필요(공고 추천 기준)」 to 「메모」 (keep what is already there, append after it).
+  - When you show 서하늘 what you will write, name the columns exactly as above.
+  - If those columns do not exist, ask 서하늘 which columns to use; do not add columns.
 - Do not write the 추천 테이블's 「대표 결정」 column (one record only, in 공고목록).
 
 Then:
