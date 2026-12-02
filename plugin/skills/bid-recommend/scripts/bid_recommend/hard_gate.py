@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from .common import CHECK, FAIL, PASS, UNKNOWN, Verdict, credit_rank, is_unknown, josa, parse_date, region_of, said_unknown, to_num
+from .common import CHECK, FAIL, PASS, UNKNOWN, Verdict, credit_rank, is_unknown, josa, parse_date, region_of, regions_in, said_unknown, to_num
 from .track_record import judge_h08
 
 
@@ -90,8 +90,9 @@ def h03(notice, company) -> Verdict:
     return Verdict("H-03", PASS, f"요구 업종 보유: {', '.join(required)}")
 
 
-def _registration(item_id: str, label: str, key: str, notice, company) -> Verdict:
-    """직접생산확인(H-04), SW사업자 신고(H-05)처럼 회사 현황 한 칸으로 정하는 항목."""
+def _registration(item_id: str, label: str, key: str, notice, company, docs=None, deadline: date | None = None) -> Verdict:
+    """직접생산확인(H-04), SW사업자 신고(H-05)처럼 회사 현황 한 칸으로 정하는 항목.
+    보유여도 자료 목록의 그 증명서가 입찰마감 전에 끝나면 확인 필요(갱신) — 12/2 가상 회사 시험."""
     certs = _certs(notice)
     if certs is None:
         return Verdict(item_id, CHECK, f"요구 인증 · 등록을 공고에서 확인하지 못함({label})")
@@ -99,8 +100,13 @@ def _registration(item_id: str, label: str, key: str, notice, company) -> Verdic
     if not needed:
         return Verdict(item_id, PASS, f"{label} 요구 없음")
     value, _ = _company(company, key)
-    if value in ("보유", "유효", True):
-        return Verdict(item_id, PASS, f"{label} 보유")
+    if value in ("보유", "유효", True) or (isinstance(value, str) and value.startswith(("보유", "유효"))):
+        found = _find_docs(docs or [], label) if docs else []
+        until = parse_date(found[0].get("valid_until")) if found else None
+        if until and deadline and until < deadline:
+            return Verdict(item_id, CHECK, f"{label} 보유하나 {until.isoformat()} 만료로 입찰마감({deadline.isoformat()}) 전에 끝남 — 갱신해야 함",
+                           [found[0].get("asset_id", "")])
+        return Verdict(item_id, PASS, f"{label} 보유" + (f"({until.isoformat()}까지)" if until else ""))
     if value in ("미보유", False):
         return Verdict(item_id, FAIL, f"{josa(label, '을', '를')} 요구하나 미보유")
     return Verdict(item_id, CHECK, f"{josa(label, '을', '를')} 요구하나 회사 보유 여부 미확인")
@@ -147,7 +153,15 @@ def _sme(certs, company) -> Verdict | None:
     if not any(c.get("kind") == "sme" and c.get("eligibility", True) for c in certs):
         return None
     value, _ = _company(company, "sme")
-    if value in SME_OK:
+    small = any(c.get("kind") == "sme" and "소기업" in str(c.get("name", "")).replace("중소기업", "") for c in certs)
+    if small:   # 「소기업 · 소상공인」 제한은 중소기업이라도 소기업이어야 함(12/2 가상 회사 시험)
+        v = str(value or "")
+        if "소기업 아님" in v or "소기업아님" in v or "중견" in v:
+            return Verdict("H-07", FAIL, f"소기업 · 소상공인만 참가할 수 있는데 회사는 {v}")
+        if "소상공인" in v or ("소기업" in v.replace("중소기업", "")):
+            return Verdict("H-07", PASS, f"소기업 · 소상공인 제한, 회사 {v}")
+        return Verdict("H-07", CHECK, f"소기업 · 소상공인 제한. 회사가 소기업인지 미확인({v or '값 없음'})")
+    if value in SME_OK or (isinstance(value, str) and value.startswith("중소기업")):
         return Verdict("H-07", PASS, f"중소기업 · 소상공인 제한, 회사 {value if isinstance(value, str) else '해당'}")
     if value in ("아님", False):
         return Verdict("H-07", FAIL, "중소기업 · 소상공인만 참가할 수 있는데 회사가 해당하지 않음")
@@ -205,10 +219,10 @@ def h10(notice, company) -> Verdict:
     region, _ = _company(company, "hq_region")
     if is_unknown(region):
         return Verdict("H-10", CHECK, f"{limit} 제한. 회사 소재지 미입력")
-    want, have = region_of(limit), region_of(region)
-    if want is None or have is None:
+    wants, have = regions_in(limit), region_of(region)
+    if not wants or have is None:
         return Verdict("H-10", CHECK, f"{limit} 제한, 회사 소재지 {region}. 시 · 도를 알아보지 못해 사람 확인")
-    if want == have:
+    if have in wants:   # 「충청남도 · 대전광역시 · 세종특별자치시」처럼 여러 곳이면 그중 하나면 됨
         return Verdict("H-10", PASS, f"{limit} 제한, 회사 소재지 {region}")
     return Verdict("H-10", FAIL, f"{limit} 제한, 회사 소재지 {region}")
 
@@ -299,8 +313,8 @@ def run(notice: dict, company: dict, docs: list[dict], perfs: list[dict], settin
         h01(notice, company),
         h02(notice),
         h03(notice, company),
-        _registration("H-04", "직접생산확인", "direct_production", notice, company),
-        _registration("H-05", "SW사업자 신고", "sw_biz", notice, company),
+        _registration("H-04", "직접생산확인", "direct_production", notice, company, docs, deadline),
+        _registration("H-05", "SW사업자 신고", "sw_biz", notice, company, docs, deadline),
         h06(notice, docs, deadline),
         h07(notice, docs, company),
         judge_h08(perfs, notice, base, gate["outlier_amount_krw"], gate["dup_amount_gap"]),

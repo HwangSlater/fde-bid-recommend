@@ -149,6 +149,17 @@ def region_of(text) -> str | None:
     return next((key for n, key in names if t.startswith(n)), None)
 
 
+def regions_in(text) -> set[str]:
+    """글 안의 시 · 도를 모두(「충청남도 · 대전광역시 · 세종특별자치시」 → 충남 · 대전 · 세종). 긴 이름부터 지워 가며 찾는다."""
+    t = "".join(str(text or "").split())
+    found = set()
+    for n, key in sorted(((n, key) for key, ns in REGIONS.items() for n in ns), key=lambda x: -len(x[0])):
+        if n in t:
+            found.add(key)
+            t = t.replace(n, " ")
+    return found
+
+
 DEFAULT_SETTINGS = Path(__file__).resolve().parents[2] / "config" / "settings.default.json"
 
 
