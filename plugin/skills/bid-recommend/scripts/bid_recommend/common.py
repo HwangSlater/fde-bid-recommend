@@ -209,3 +209,20 @@ def load_settings(override: Path | None = None) -> dict:
             raise SystemExit(f"설정 파일이 없습니다: {override}")
         settings = merge(settings, read_json(override))
     return check_settings(settings)
+
+
+def canon_types(rec: dict, settings: dict) -> dict:
+    """고객 · 사업 유형을 기준 C-2 값으로 맞춘 사본. 실적 Master의 큰 분류와 비교할 _client_group도 붙인다(12/2 E2E)."""
+    if not isinstance(rec, dict):
+        return rec
+    out = dict(rec)
+    aliases = settings.get("type_aliases", {})
+    for key in ("client_type", "project_type"):
+        v = out.get(key)
+        if isinstance(v, str) and v.strip():
+            table = aliases.get(key, {})
+            out[key] = table.get(v.strip()) or table.get("".join(v.split())) or v.strip()
+    ct = out.get("client_type")
+    if isinstance(ct, str) and ct:
+        out["_client_group"] = settings.get("client_type_groups", {}).get(ct, ct)
+    return out

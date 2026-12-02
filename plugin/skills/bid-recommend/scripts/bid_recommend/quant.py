@@ -29,8 +29,9 @@ class QuantResult:
         if self.status != "계산":
             return self.status
         expected = self.max_total - self.loss
-        tail = f", 미확인 {self.unknown}항목" if self.unknown else ""
-        return f"정량 예상 {expected:g} / {self.max_total:g} (감점 {self.loss:g}{tail})"
+        if self.unknown:   # 모르는 항목이 있으면 만점처럼 보이지 않게 「최대」로(12/2 E2E)
+            return f"정량 예상 최대 {expected:g} / {self.max_total:g} (확인된 감점 {self.loss:g}, 미확인 {self.unknown}항목)"
+        return f"정량 예상 {expected:g} / {self.max_total:g} (감점 {self.loss:g})"
 
 
 def _cmp(a: float, op: str, b: float) -> bool:

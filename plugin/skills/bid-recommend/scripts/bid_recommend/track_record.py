@@ -26,6 +26,8 @@ def match_level(perf: dict, notice: dict) -> str:
     """프로젝트 유형과 고객 유형이 둘 다 같으면 동일, 하나만 같으면 인접. 어느 쪽이든 모르는 값은 같다고 보지 않는다."""
     def same(key):
         a, b = perf.get(key), notice.get(key)
+        if key == "client_type" and perf.get("_client_group") and notice.get("_client_group"):
+            a, b = perf["_client_group"], notice["_client_group"]     # 실적 Master는 공공 · 기업 · 대학으로 적음
         return not is_unknown(a) and not is_unknown(b) and a == b
     same_type, same_client = same("project_type"), same("client_type")
     if same_type and same_client:

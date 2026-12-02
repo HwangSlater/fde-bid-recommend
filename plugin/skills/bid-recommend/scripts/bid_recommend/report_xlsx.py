@@ -7,6 +7,8 @@
 """
 from __future__ import annotations
 
+import re
+
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -51,7 +53,8 @@ def _font(**kw) -> Font:
 
 def _safe(value):
     """공고명 등 외부 글자가 =, +, -, @로 시작하면 수식으로 읽히지 않게 글자로 둔다."""
-    if isinstance(value, str) and value[:1] in ("=", "+", "-", "@") and value != "-":
+    # 「-28.4% (하)」처럼 음수로 시작하는 값은 수식이 아니라 그대로 둔다(12/2 E2E: ROI 칸 앞에 ' 가 보이던 것)
+    if isinstance(value, str) and value[:1] in ("=", "+", "-", "@") and value != "-" and not re.match(r"-\d", value):
         return "'" + value
     return value
 

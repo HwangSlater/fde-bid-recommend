@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from . import hard_gate, quant, review_flag, shape, soft_gate
-from .common import CHECK, FAIL, PASS, Verdict
+from .common import CHECK, FAIL, PASS, Verdict, canon_types
 
 
 @dataclass
@@ -68,6 +68,9 @@ def evaluate(notice, company, docs, perfs, settings, history, today: date) -> Ev
     notice, fixed = shape.normalize(notice)   # 모양이 틀린 칸은 미확인(→ 확인 필요)으로
     company = company if isinstance(company, dict) else {}
     docs, perfs, history = shape.records(docs), shape.records(perfs), shape.records(history)
+    # 05_성과문서 · 실적 Master · 공고 분류가 서로 다른 말을 써도 비교되게 기준 C-2 값으로 맞춘다
+    notice = canon_types(notice, settings)
+    perfs, history = [canon_types(p, settings) for p in perfs], [canon_types(h, settings) for h in history]
     verdicts = hard_gate.run(notice, company, docs, perfs, settings, today)
     if fixed:
         verdicts.append(Verdict("입력", CHECK, "칸 모양이 약속과 달라 미확인으로 봄: " + ", ".join(fixed)))

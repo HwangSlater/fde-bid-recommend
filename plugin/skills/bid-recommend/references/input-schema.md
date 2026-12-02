@@ -31,7 +31,7 @@
 | applicant_types | 신청할 수 있는 기관 유형 배열(기업 / 대학 / 공공기관 / 연구기관 / 비영리법인 / 지자체). 제한 없으면 `[]`, 못 읽었으면 `미확인` | 공고문 참가자격 |
 | price_weight | 제안요청서 평가표의 가격 배점(숫자, 예: 10) 또는 `미확인`. 점수에는 안 쓰고, 정량 감점 경고가 뜬 공고의 대표 확인 이유에 「가격을 낮춰 메울지」와 함께 보여 준다(인터뷰 2) | 제안요청서 평가표 |
 | quant_eval | 정량 평가 항목 배열 `{name, max, company_key, scale: [{조건, 점수}], evidence}` 또는 `미확인`. 조건은 「A- 이상」「6건 이상」「10억 이상」처럼 원문 그대로 | 제안요청서 정량 평가표 |
-| project_type, client_type, scope_tags, audience | 기준 C-2 분류 값(예: 교육 용역 / 대학 / [역량진단(사전·사후)]) | 판단 |
+| project_type, client_type, scope_tags, audience | 기준 C-2 분류 값. client_type: 중앙부처·공공기관 / 지자체·진흥원·전담기관 / 대학 / 연구기관 / 협회 / 민간 기업. project_type: 교육 용역 / 이러닝 플랫폼·콘텐츠 구축 / AI 바우처 공급기업 / 인재양성·지원사업 운영기관 / R&D 과제. scope_tags(여럿): 역량진단(사전·사후) / 집합 교육 / 이러닝 / 프로젝트·해커톤·리빙랩 / 특강 / 컨설팅·자문 / 플랫폼 구축 / 강사 파견. audience: 재직자 / 대학(원)생 / 시민 / 교원 / 청년 구직자. 다른 말(지자체, 부트캠프 …)이 와도 설정 type_aliases로 맞추지만 이 값으로 적는다 | 판단 |
 | agency_class | 중앙부처 / 공공기관 / 대기업 / 지자체 / 진흥원 / 대학 / 연구기관 / 그 외 | 판단 |
 | business_line | 역량진단 / AI 교육 / AX 컨설팅 / `null` | 판단 |
 | differentiation | `{pre_post_diagnosis: {value, quote}, platform_ax: {value, quote}}` | RFP 과업 |

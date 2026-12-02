@@ -6,6 +6,8 @@
 """
 from __future__ import annotations
 
+import re
+
 from datetime import date
 
 from .common import CHECK, FAIL, PASS, UNKNOWN, Verdict, credit_rank, is_unknown, josa, parse_date, region_of, regions_in, said_unknown, to_num
@@ -42,7 +44,16 @@ def _find_docs(docs: list[dict], name: str = "", sub_type: str = "", asset_id: s
     """
     if asset_id:
         return [d for d in docs if d.get("asset_id") == asset_id]
-    found = [d for d in docs if name and _norm(name) in _norm(d.get("asset_name"))]
+    # 「벤처기업 확인 신청서」는 확인서가 아니다(12/2 가상 회사 E2E: 만료된 확인서 대신 갱신 신청서를 보유로 봄).
+    # 유효기간이 늦은 서류를 앞에 둔다(같은 확인서의 옛 판 · 새 판)
+    found = [d for d in docs if name and _norm(name) in _norm(d.get("asset_name")) and "신청" not in str(d.get("asset_name"))]
+    if not found and name:
+        # 「ISO/IEC 27001 인증서」 ↔ 「ISO27001 인증서」처럼 표기만 다른 인증은 ISO 번호로 찾는다(12/2 E2E)
+        num = re.search(r"(?:iso|ISO)[^0-9]{0,6}(\d{4,5})", str(name))
+        if num:
+            found = [d for d in docs if re.search(rf"(?:iso|ISO)[^0-9]{{0,6}}{num.group(1)}", str(d.get("asset_name") or ""))
+                     and "신청" not in str(d.get("asset_name"))]
+    found.sort(key=lambda d: str(d.get("valid_until") or ""), reverse=True)
     if not found and isinstance(sub_type, str) and sub_type and sub_type not in GENERIC_SUB_TYPES:
         same = [d for d in docs if d.get("sub_type") == sub_type]
         found = same if len(same) == 1 else []
@@ -168,7 +179,7 @@ def _sme(certs, company) -> Verdict | None:
     return Verdict("H-07", CHECK, "중소기업 · 소상공인 확인서가 필요. 회사 해당 여부 · 확인서 보유 미확인")
 
 
-def h07(notice, docs, company=None) -> Verdict:
+def h07(notice, docs, company=None, deadline: date | None = None) -> Verdict:
     certs = _certs(notice)
     if certs is None:
         return Verdict("H-07", CHECK, "요구 자격을 공고에서 확인하지 못함")
@@ -176,8 +187,17 @@ def h07(notice, docs, company=None) -> Verdict:
     licenses = [c for c in certs if c.get("kind") == "license" and c.get("eligibility", True)]
     if not licenses:
         return sme or Verdict("H-07", PASS, "특수 라이선스·파트너 자격 요구 없음")
-    missing = [c.get("name") for c in licenses if not _find_docs(docs, c.get("name", ""), asset_id=c.get("asset_id", ""))]
-    if missing and not docs:
+    missing, expired = [], []
+    for c in licenses:
+        found = _find_docs(docs, c.get("name", ""), asset_id=c.get("asset_id", ""))
+        until = parse_date(found[0].get("valid_until")) if found else None
+        if not found:
+            missing.append(c.get("name"))
+        elif until and deadline and until < deadline:      # 벤처확인서처럼 유효기간이 있는 자격(12/2 가상 회사 E2E)
+            expired.append(f"{c.get('name')}({until.isoformat()} 만료)")
+    if expired and docs:
+        out = Verdict("H-07", FAIL, f"요구 자격 만료: {', '.join(expired)}")
+    elif missing and not docs:
         out = Verdict("H-07", CHECK, f"자료 목록이 비어 있어 보유 여부 확인: {', '.join(map(str, missing))}")
     elif missing:
         out = Verdict("H-07", FAIL, f"요구 자격 미보유: {', '.join(map(str, missing))}")   # 기준 A: 자료 목록에 없으면 미보유(TC-03)
@@ -316,7 +336,7 @@ def run(notice: dict, company: dict, docs: list[dict], perfs: list[dict], settin
         _registration("H-04", "직접생산확인", "direct_production", notice, company, docs, deadline),
         _registration("H-05", "SW사업자 신고", "sw_biz", notice, company, docs, deadline),
         h06(notice, docs, deadline),
-        h07(notice, docs, company),
+        h07(notice, docs, company, deadline),
         judge_h08(perfs, notice, base, gate["outlier_amount_krw"], gate["dup_amount_gap"]),
         h09(notice, company, docs),
         h10(notice, company),
