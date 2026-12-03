@@ -74,8 +74,6 @@ def evaluate(notice, company, docs, perfs, settings, history, today: date) -> Ev
     verdicts = hard_gate.run(notice, company, docs, perfs, settings, today)
     if fixed:
         verdicts.append(Verdict("입력", CHECK, "칸 모양이 약속과 달라 미확인으로 봄: " + ", ".join(fixed)))
-    if notice.get("rfp_pending"):   # 2단계 읽기: 공고문만 읽은 1차 판정(제안요청서는 점수 상위만 읽음)
-        verdicts.append(Verdict("입력", CHECK, "제안요청서를 아직 읽지 않음 — 공고문만으로 1차 판정"))
     scores, total, grade, roi_res = soft_gate.run(notice, perfs, settings, history)
     q = quant.estimate(notice, company)
     q_alert = quant.alert(q, settings)
@@ -92,34 +90,8 @@ def rank(evals: list[Evaluation], settings: dict):
     far = 10**6
     # 동점이면 마감이 가까운 순, 그래도 같으면 공고번호 순(입력 순서와 상관없이 늘 같은 결과)
     rest.sort(key=lambda e: (-e.total, e.days_left if e.days_left is not None else far, str(e.notice.get("notice_id", ""))))
-    # 제안요청서를 아직 안 읽은 공고(rfp_pending)는 추천에 올리지 않는다 — 과업 · 평가표를 모르고 추천하지 않게
-    candidates = [e for e in rest if e.total >= settings["candidate_min_score"] and not e.notice.get("rfp_pending")]
+    candidates = [e for e in rest if e.total >= settings["candidate_min_score"]]
     recommended = candidates[: settings["recommend_count"]]
     picked = {id(e) for e in recommended}   # 내용이 같은 두 줄을 하나로 보지 않게 객체로 비교
     held = [e for e in rest if id(e) not in picked]
     return recommended, held, excluded
-
-
-RFP_ITEMS = ("S-2", "S-6")   # 제안요청서를 읽어야 정해지는 점수(차별화 근거, ROI의 강의 시간 · 기간 · 강사 수)
-
-
-def _bounds(e: Evaluation, weights: dict) -> tuple[float, float]:
-    """제안요청서를 읽은 뒤 점수가 될 수 있는 범위(최저, 최고). 읽어야 정해지는 항목만 0 ~ 만점으로 바꿔 본다."""
-    now = {s.item_id: s.value for s in e.scores}
-    known = e.total - sum(now.get(k, 0) * weights.get(k, 0) for k in RFP_ITEMS)
-    return known, known + sum(weights.get(k, 0) for k in RFP_ITEMS)
-
-
-def rfp_shortlist(evals: list[Evaluation], settings: dict) -> list[Evaluation]:
-    """2단계 읽기: 공고문만 읽은 공고(rfp_pending) 가운데 제안요청서를 읽으면 추천에 들 수 있는 것만 고른다.
-    40건 제안요청서를 다 읽으면 Desktop 한 대화로는 오래 걸려서(12/3 E2E) 넣었다. 1차 점수 순으로 자르면 제안요청서
-    점수(차별화 · ROI)가 순위를 크게 바꿔 추천감을 놓치므로(시험에서 3건 놓침), 「최고로 받아도 추천에 못 드는」 공고만 뺀다:
-    탈락(FAIL) 공고, 최고 점수가 후보 기준 점수 미만인 공고, 최고 점수가 추천 N번째 공고의 최저 점수보다 낮은 공고."""
-    w, far = settings["weights"], 10**6
-    alive = [e for e in evals if not e.fails]
-    lows = sorted((_bounds(e, w)[0] for e in alive), reverse=True)
-    k = settings["recommend_count"]
-    bar = max(settings["candidate_min_score"], lows[k - 1] if len(lows) >= k else 0)
-    out = [e for e in alive if e.notice.get("rfp_pending") and _bounds(e, w)[1] >= bar]
-    out.sort(key=lambda e: (-_bounds(e, w)[1], e.days_left if e.days_left is not None else far, str(e.notice.get("notice_id", ""))))
-    return out
