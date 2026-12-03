@@ -82,6 +82,7 @@ def main(argv=None) -> int:
 
     stamp = today.isoformat()
     xlsx = report_xlsx.write(args.out / f"추천테이블_{stamp}.xlsx", recommended, held, excluded)
+    sheet_csv = report_xlsx.write_sheet_csv(args.out / f"추천테이블_시트_{stamp}.csv", recommended, held, excluded)
     html = report_html.write(args.out / f"추천테이블_{stamp}.html", recommended, held, excluded,
                              f"기준일 {stamp} · 공고 {len(notices)}건")
     summary = {
@@ -101,8 +102,14 @@ def main(argv=None) -> int:
              "과거 이력": e.history, "공고상세URL": e.notice.get("url", "")}
             for kind, group in (("추천", recommended), ("보류", held), ("제외", excluded)) for e in group
         ],
-        "파일": [str(xlsx), str(html)],
+        "파일": [str(xlsx), str(html), str(sheet_csv)],
     }
+    short = pipeline.rfp_shortlist(evals, settings)
+    if short:   # 2단계 읽기: 이 공고들만 제안요청서를 읽어 채우고 rfp_pending을 지운 뒤 다시 돌린다
+        summary["제안요청서를 읽을 공고"] = [e.notice["notice_id"] for e in short]
+        picked = {id(e) for e in short}
+        summary["제안요청서 안 읽고 마친 공고"] = [e.notice["notice_id"] for e in evals
+                                       if e.notice.get("rfp_pending") and id(e) not in picked and not e.fails]
     (args.out / f"추천결과_{stamp}.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0

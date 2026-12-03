@@ -104,3 +104,29 @@ def detail_rows(ev) -> list[dict]:
         {"공고번호": nid, "항목": v.item_id, "판정": v.result, "근거": v.reason, "대조한 자료": ", ".join(v.asset_ids)}
         for v in ev.verdicts
     ]
+
+
+# 드라이브 시트로 올리는 짧은 표(CSV 한 번에 올려 구글 시트로 바꿈). 칸이 많고 긴 엑셀 표를 커넥터로 칸마다 쓰면
+# 공고 40건에 40분이 넘게 걸려서(12/3 E2E) 판단에 필요한 칸만 남긴다. 자세한 근거는 엑셀 · html 파일에 그대로 있다.
+SHEET_COLUMNS = ["구분", "순위", "공고번호", "공고명", "수요기관", "입찰마감", "D-day", "예산(원)", "적합도 점수", "등급",
+                 "Hard Gate", "탈락 · 확인할 것", "대표 확인 필요", "과거 이력", "공고상세URL"] + HUMAN_COLUMNS
+SHEET_TEXT_MAX = 160
+
+
+def _short(text: str) -> str:
+    text = " · ".join(x.strip() for x in str(text).splitlines() if x.strip())
+    return text if len(text) <= SHEET_TEXT_MAX else text[: SHEET_TEXT_MAX - 1] + "…"
+
+
+def sheet_row(kind: str, rank, ev) -> dict:
+    n = ev.notice
+    deadline = parse_date(n.get("deadline_at"))
+    issues = ev.fails if ev.fails else ev.checks
+    return {
+        "구분": kind, "순위": rank, "공고번호": n.get("notice_id", ""), "공고명": n.get("title", ""),
+        "수요기관": n.get("agency", ""), "입찰마감": deadline.isoformat() if deadline else "미확인", "D-day": _dday(ev),
+        "예산(원)": n.get("budget_krw"), "적합도 점수": ev.total, "등급": ev.grade, "Hard Gate": ev.gate_summary(),
+        "탈락 · 확인할 것": _short(chr(10).join(f"{v.item_id} {v.reason}" for v in issues)) or "없음",
+        "대표 확인 필요": _short(_review_text(ev)), "과거 이력": _short(ev.history), "공고상세URL": n.get("url", ""),
+        **{c: "" for c in HUMAN_COLUMNS},
+    }

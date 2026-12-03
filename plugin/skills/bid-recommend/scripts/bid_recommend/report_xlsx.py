@@ -146,3 +146,16 @@ def write(path: Path, recommended, held, excluded) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(path)
     return path
+
+
+def write_sheet_csv(path: Path, recommended, held, excluded) -> Path:
+    """드라이브에 올릴 짧은 표(rows.SHEET_COLUMNS). Drive 커넥터 create_file에 textContent로 한 번에 올리면 구글 시트가 된다."""
+    import csv
+    out = [rows.sheet_row("추천", i + 1, e) for i, e in enumerate(recommended)]
+    out += [rows.sheet_row("보류", "-", e) for e in held] + [rows.sheet_row("제외", "-", e) for e in excluded]
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=rows.SHEET_COLUMNS)
+        w.writeheader()
+        for r in out:
+            w.writerow({k: _safe(v) for k, v in r.items()})
+    return path
